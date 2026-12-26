@@ -6,15 +6,15 @@ const firebaseConfig={apiKey:"AIzaSyBPuo0HcIfWIQ-kBA3bj4FUxyP1TTDxnp4",authDomai
 const auth=getAuth(initializeApp(firebaseConfig)),db=getFirestore(auth.app),adminUid="h08EuZLscigEG3xE0xz81ycISOA2";
 const $=id=>document.getElementById(id);let members=[];
 const fmt=date=>date?new Date(date+"T12:00:00").toLocaleDateString("he-IL"):"—";
-function status(m){return m.disabled?"חסום":m.expiresAt<new Date().toISOString().slice(0,10)?"פג תוקף":"פעיל"}
+function status(m){if(m.type==="trial")return m.disabled?"חסום":!m.startedAt||Date.now()>=m.startedAt.toMillis()+2592000000?"פג תוקף":"פעיל";return m.disabled?"חסום":m.expiresAt<new Date().toISOString().slice(0,10)?"פג תוקף":"פעיל"}
 function render(){
  $("memberList").replaceChildren();
  const active=members.filter(m=>status(m)==="פעיל").length;
  $("memberCount").textContent=members.length;$("activeCount").textContent=active;$("expiredCount").textContent=members.filter(m=>status(m)==="פג תוקף").length;
  for(const m of members){
  const row=document.createElement("div");row.className="member-row";
- const label=document.createElement("div");label.textContent=m.name+" — "+(m.username?"👤 "+m.username+" | ":"")+m.email+" | "+(m.type==="student"?"תלמיד":"מנוי")+" | "+fmt(m.expiresAt)+" | "+status(m);
- const edit=document.createElement("button");edit.textContent="עריכה";edit.type="button";edit.onclick=()=>{$("uid").value=m.uid;$("name").value=m.name;$("username").value=m.username||"";$("email").value=m.email;$("type").value=m.type;$("expires").value=m.expiresAt;$("disabled").checked=!!m.disabled;$("formTitle").textContent="עריכת הרשאה";$("memberForm").scrollIntoView({behavior:"smooth"})};
+ const label=document.createElement("div");label.textContent=m.name+" — "+(m.username?"👤 "+m.username+" | ":"")+m.email+" | "+(m.type==="trial"?"ניסיון":m.type==="student"?"תלמיד":"מנוי")+" | "+(m.type==="trial"&&m.startedAt?new Date(m.startedAt.toMillis()+2592000000).toLocaleDateString("he-IL"):fmt(m.expiresAt))+" | "+status(m);
+ const edit=document.createElement("button");edit.textContent="עריכה";edit.type="button";edit.onclick=()=>{$("uid").value=m.uid;$("name").value=m.name;$("username").value=m.username||"";$("email").value=m.email;$("type").value=m.type==="trial"?"monthly":m.type;$("expires").value=m.type==="trial"&&m.startedAt?new Date(m.startedAt.toMillis()+2592000000).toISOString().slice(0,10):m.expiresAt;$("disabled").checked=!!m.disabled;$("formTitle").textContent="עריכת הרשאה";$("memberForm").scrollIntoView({behavior:"smooth"})};
  row.append(label,edit);$("memberList").append(row);
  }
 }
@@ -33,7 +33,7 @@ $("memberForm").onsubmit=async e=>{
  if(username&&!/^[a-z0-9][a-z0-9._-]{2,31}$/.test(username)){$("dbStatus").textContent="שם משתמש צריך להכיל 3–32 תווים באנגלית, מספרים, נקודה, קו או מקף.";btn.disabled=false;return}
  if(username&&members.some(m=>m.uid!==uid&&m.username===username)){$("dbStatus").textContent="שם המשתמש הזה כבר שייך לתלמיד אחר.";btn.disabled=false;return}
  if(uid===adminUid){$("dbStatus").textContent="חשבון המנהלת אינו מנוי רגיל.";btn.disabled=false;return}
- try{await setDoc(doc(db,"memberships",uid),{name,username,email,type,expiresAt,disabled:$("disabled").checked,updatedAt:serverTimestamp()});$("dbStatus").textContent="ההרשאה נשמרה ב־Firestore. חשוב: עדיין אין חסימת משחקים באתר.";e.target.reset();$("formTitle").textContent="הוספת הרשאה";await refresh()}
+ try{await setDoc(doc(db,"memberships",uid),{name,username,email,type,expiresAt,disabled:$("disabled").checked,updatedAt:serverTimestamp()},{merge:true});$("dbStatus").textContent="ההרשאה נשמרה ב־Firestore. חשוב: עדיין אין חסימת משחקים באתר.";e.target.reset();$("formTitle").textContent="הוספת הרשאה";await refresh()}
  catch(err){$("dbStatus").textContent="השמירה נכשלה: "+err.code+". בדקי שכללי Firestore פורסמו."}finally{btn.disabled=false}
 };
 $("resetForm").onclick=()=>{$("memberForm").reset();$("formTitle").textContent="הוספת הרשאה";$("dbStatus").textContent=""};
