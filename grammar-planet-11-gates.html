@@ -17,7 +17,7 @@
 <div class="feedback" id="feedback" aria-live="polite">מוכנים לפתוח את שער הזמן הראשון?</div>
 <div class="actions"><button id="hint" class="btn secondary hidden">💡 רוצה רמז?</button><button id="reset" class="btn secondary">🔄 להתחיל מחדש</button></div>
 <p class="keynote">בכל חדר הדלתות מחליפות צד, אז כדאי לקרוא את השמות ולא לנחש לפי המיקום.</p></main>
-<script>
+<script src="playwise-progress.js?v=scorexp1"></script><script src="game-rewards.js?v=scorexp1"></script><script>
 const $=id=>document.getElementById(id),canvas=$('world'),ctx=canvas.getContext('2d');
 const questions=[
   {"phrase": "She played football yesterday.", "answer": "PAST", "hint": "Yesterday פירושו אתמול.", "why": "אתמול הוא זמן שכבר עבר."},
@@ -100,7 +100,7 @@ blob(0,-22,2.5,1.7,'#57b887');
 if(happy){for(let i=0;i<3;i++){const ang=frame*.08+i*2.1;blob(Math.cos(ang)*38,-28+Math.sin(ang)*31,2.6,2.6,'#ffe8a0')}}
 ctx.restore()
 }
-function loop(){frame++;if(playing&&$('intro').hidden&&$('finish').hidden){if(transition>0){transition+=1;if(transition>=75){idx++;seed++;if(idx>=questions.length){playing=false;$('fill').style.width='100%';$('result').textContent='⭐ '+score+' מתוך '+questions.length+' שערים';$('finish').hidden=false}else loadRoom()}}else{moveTowards();hitDoors()}}drawRoom();requestAnimationFrame(loop)}
+function loop(){frame++;if(playing&&$('intro').hidden&&$('finish').hidden){if(transition>0){transition+=1;if(transition>=75){idx++;seed++;if(idx>=questions.length){playing=false;$('fill').style.width='100%';PWWin.finish(score);$('result').textContent='⭐ '+score+' מתוך '+questions.length+' שערים';$('finish').hidden=false}else loadRoom()}}else{moveTowards();hitDoors()}}drawRoom();requestAnimationFrame(loop)}
 function pointerPos(e){const r=canvas.getBoundingClientRect();return {x:clamp((e.clientX-r.left)/r.width*960,40,920),y:clamp((e.clientY-r.top)/r.height*480,170,440)}}
 canvas.addEventListener('pointerdown',e=>{if(!playing||transition)return;e.preventDefault();pointerDown=true;target=pointerPos(e);canvas.setPointerCapture(e.pointerId)});
 canvas.addEventListener('pointermove',e=>{if(pointerDown&&playing&&!transition)target=pointerPos(e)});
