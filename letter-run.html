@@ -70,7 +70,7 @@ canvas{height:auto;aspect-ratio:900/610;object-fit:fill}
 </div>
 <p id="status" role="status">חצים ורווח במקלדת, או תנועות החלקה וכפתורים במסך מגע.</p>
 </main>
-<script src="playwise-progress.js?v=invest2"></script><script src="game-rewards.js?v=party3"></script><script src="alphabet-stations.js"></script>
+<script src="playwise-progress.js?v=scorexp1"></script><script src="game-rewards.js?v=scorexp1"></script><script src="alphabet-stations.js"></script>
 <script src="task-nav.js"></script>
 <script src="alphabet-name-audio.js"></script>
 <script>
@@ -546,7 +546,7 @@ function tick(timestamp){
  if(state==='finishing'&&!hold){
   state='done';
   showOverlay('כל האותיות נאספו!','עוברים לתחנת הלמידה כדי להכיר את האותיות שאספתם.');
-  PWWin.finish();document.querySelector('.pw-party')?.addEventListener('close',()=>location.assign($('continue').href),{once:true});
+  PWWin.finish(letterIndex);document.querySelector('.pw-party')?.addEventListener('close',()=>location.assign($('continue').href),{once:true});
   return;
  }
  if(state==='running'&&!hold){
