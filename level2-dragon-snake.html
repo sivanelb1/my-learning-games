@@ -57,7 +57,7 @@
 <div class="footer">🌈 ממלכת המספרים והצבעים · עולם הפלאים הנסתרים</div>
 </main>
 <div class="overlay" id="overlay"><div class="modal" id="modal"><div class="big">🐉🔢✨</div><h2>ברוכים הבאים ליער המספרים!</h2><p>אספו את המספרים <b>1 עד 10</b> לפי הסדר. הדרקון מתארך ומאיץ עם כל מספר! אם נתקלים בקיר או בזנב, מאבדים לב <b>ומתחילים מחדש ממספר 1</b>.<br>כשתאספו את כל העשרה, תתחילו במשחק בחירה קל עם ארבע אפשרויות לכל מספר. אחריו יגיע משחק התאמה גדול בין עשרת המספרים למילים באנגלית.</p><div class="difficulty-picker"><div class="difficulty-title">🎯 בחרו דרגת קושי לפני שמתחילים:</div><div class="difficulty-options" role="radiogroup" aria-label="דרגת קושי"><label class="difficulty-option"><input type="radio" name="difficulty" value="340"><span>🐢 קלילה<small>תנועה איטית</small></span></label><label class="difficulty-option"><input type="radio" name="difficulty" value="280" checked><span>🐉 רגילה<small>קצב בינוני</small></span></label><label class="difficulty-option"><input type="radio" name="difficulty" value="220"><span>⚡ מאתגרת<small>תנועה מהירה</small></span></label></div></div><button class="primary" id="start">🐉 מתחילים לשחק!</button></div></div>
-<script>
+<script src="playwise-progress.js?v=invest2"></script><script src="game-rewards.js?v=party3"></script><script>
 (()=>{'use strict';
 const $=id=>document.getElementById(id),canvas=$('board'),ctx=canvas.getContext('2d'),cols=10,rows=8,cell=50;
 const names=['ONE','TWO','THREE','FOUR','FIVE','SIX','SEVEN','EIGHT','NINE','TEN'],saveKey='playwise-hidden-wonders-numbers-snake-v1';
@@ -224,7 +224,7 @@ fullSelectedNumber=null;fullSelectedWord=null;fullLocked=false;updateFullMatchin
 if(fullMatched.size===10)finishFullMatching()
 },650)
 }
-function finishFullMatching(){
+function finishFullMatching(){PWWin.finish(10);
 $('fullMatchStatus').textContent='👑 כל עשרת הזוגות הותאמו בהצלחה!';
 try{localStorage.setItem(saveKey,'complete')}catch(e){}
 showOverlay('👑🐉🌈','אלופי המספרים!','הצלחתם את כל המסע: מסע הדרקון, משחק הבחירה הקל, וגם התאמת כל עשרת המספרים למילים באנגלית! עכשיו נמשיך לשיקויי הצבעים.','🧪 ממשיכים למילון הצבעים!',()=>{window.location.href='level2-colors-dictionary.html'})
