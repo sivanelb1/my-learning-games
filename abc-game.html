@@ -73,7 +73,7 @@ button{cursor:pointer;border:none}
 </div>
 <div class="success-overlay" id="success" hidden><div class="success-card"><h2>🏆 כל הכבוד!</h2><p>השלמתם את המשימה בהצלחה! 🎉</p><div class="success-actions"><a href="level1.html">🗺️ חזרה למפה</a><a href="sounds-game.html">🚀 מעבר לשלב הבא</a></div></div></div>
 
-<script>
+<script src="playwise-progress.js?v=invest2"></script><script src="game-rewards.js?v=party3"></script><script>
 const alphabet="ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 let placed=new Set(),selected=null,drag=null,phase="upper",matched=new Set();
 function shuffle(array){const a=[...array];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -122,7 +122,7 @@ function placeLetter(letter,slot){
   const lowerTile=[...document.querySelectorAll(".letter")].find(e=>e.dataset.letter===letter);if(lowerTile)lowerTile.classList.add("done");selected=null;
   document.getElementById("progress").textContent=matched.size+" מתוך 26 זוגות";
   document.getElementById("message").textContent=matched.size===26?"🎉 כל הכבוד! התאמתם את כל האותיות!":"🔊 לחצו על האות הירוקה לשמיעת שמה";
-  if(matched.size===26){document.getElementById("success").hidden=false;window.PlaywiseTreasure?.award(1)}
+  if(matched.size===26){document.getElementById("success").hidden=false;window.PlaywiseTreasure?.award(1);PWWin.finish(matched.size)}
   return;
  }
  slot.textContent=letter;slot.classList.remove("error");slot.classList.add("filled");slot.style.background="";slot.setAttribute("role","button");slot.setAttribute("tabindex","0");slot.setAttribute("title","🔊 לחצו לשמיעת שם האות "+letter);slot.setAttribute("aria-label","השמעת שם האות "+letter);
