@@ -13,7 +13,7 @@
 <div id="overlay" class="overlay"><h2 id="overlayTitle">🚂 מוכנים לחצות?</h2><p id="overlayText">חוצים שלוש מסילות בין רכבות קטנות, ובוחרים אחת משלוש אותיות — רק אחת נכונה.</p><button id="start">מתחילים!</button></div></div>
 <div class="controls" aria-label="תנועה"><button data-move="left" aria-label="שמאלה">⬅️</button><button data-move="up" aria-label="קדימה">⬆️</button><button data-move="down" aria-label="אחורה">⬇️</button><button data-move="right" aria-label="ימינה">➡️</button></div>
 <p class="help">אפשר לשחק גם עם חיצי המקלדת. בכל אות חוצים שתי מסילות ובוחרים את האות הנכונה מתוך שלוש אפשרויות. פגיעה ברכבת מורידה חיים. מדי כמה אותיות יופיע לב שאפשר לאסוף כדי להחזיר חיים שאבדו (עד שלושה).</p>
-</main><script src="alphabet-stations.js"></script><script src="task-nav.js"></script><script>
+</main><script src="playwise-progress.js?v=invest2"></script><script src="game-rewards.js?v=party3"></script><script src="alphabet-stations.js"></script><script src="task-nav.js"></script><script>
 const $=id=>document.getElementById(id);
 function setupSummaryIntro(){
  const overlay=$('overlay'),start=$('start'),text=$('overlayText');
@@ -71,7 +71,7 @@ function showOverlay(title,message,button){$('overlayTitle').textContent=title;$
 function fail(){state='failed';showOverlay('🚂 נגמרו החיים','הגעתם עד האות '+letters[index]+'. אפשר לנסות שוב מהאות A.','לנסות שוב')}
 function advance(){
  index++;
- if(index>=letters.length){state='won';updateHUD();showOverlay('🏆 כל הכבוד!','חציתם את כל המסילות והגעתם לכל האותיות מ־A עד '+letters.at(-1)+'!','לשחק שוב');return}
+ if(index>=letters.length){state='won';updateHUD();PWWin.finish(letters.length);showOverlay('🏆 כל הכבוד!','חציתם את כל המסילות והגעתם לכל האותיות מ־A עד '+letters.at(-1)+'!','לשחק שוב');return}
  resetRoad();stagePause=.5;
 }
 function trainHitAt(crossX,fromY,toY){
