@@ -105,7 +105,7 @@ function choose(car){
   sayLetter(car.letter);index++;$('message').textContent='⭐ נהדר! האות '+car.letter+' נאספה. מה בא אחריה?';
   if(index%5===0&&lives<3){lives++;$('message').textContent+=' · קיבלתם לב נוסף ❤️'}
   hud();
-  if(index===letters.length){PWWin.finish(letters.length);finish('🏆 סידרתם את כל האלפבית!','כל הקרונות נאספו לפי הסדר מ־A ועד '+letters.at(-1)+'! כל הכבוד!');}
+  if(index===letters.length){if(letters.length===26)localStorage.setItem('pw-abc-final-v1','complete');PWWin.finish(letters.length);finish('🏆 סידרתם את כל האלפבית!','כל הקרונות נאספו לפי הסדר מ־A ועד '+letters.at(-1)+'! כל הכבוד!');}
  }else{
   lives--;$('message').textContent='זו האות '+car.letter+' — נסו לחשוב איזו אות באה אחרי הקודמת';hud();
   if(lives<=0)finish('נגמרו החיים ❤️','הצלחתם להגיע עד '+(letters[index]||'A')+'. נסו שוב!');
@@ -156,4 +156,4 @@ function render(){answered=false;count.textContent='שאלה '+(index+1)+' מת�
 function answer(i,b){if(answered)return;const item=questions[index];if(i!==item.a){b.classList.add('wrong');feedback.textContent='כמעט! נסו שוב — חפשו את הכלל שלמדנו.';return}answered=true;correct++;b.classList.add('correct');feedback.textContent='⭐ מצוין! '+item.why;options.querySelectorAll('button').forEach(x=>x.disabled=true);setTimeout(()=>{index++;if(index===questions.length){count.textContent='🏆 '+correct+' מתוך '+questions.length;question.textContent='כל הכבוד! אתם מוכנים לנסיעה!';options.replaceChildren();feedback.textContent='זכרתם את כל הכללים!';continueBtn.hidden=false}else render()},800)}
 continueBtn.addEventListener('click',()=>{quiz.hidden=true;quiz.style.display='none';start.disabled=false;start.removeAttribute('aria-disabled');start.title='';start.focus();document.getElementById('overlay')?.scrollIntoView({behavior:'smooth',block:'center'})});
 render();
-})();</script></body></html>
+})();</script><script data-pw-diamonds="1" src="diamonds.js?v=1"></script></body></html>
