@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dream Bubbles | Great Expectation</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 25% 0%,#6d4092 0%,transparent 45%),linear-gradient(145deg,#1a0d38,#33215c 55%,#101a3c);color:#fff5e4;font-family:Arial,"Noto Sans Hebrew",sans-serif}
+a{color:inherit}.back{position:absolute;top:12px;right:13px;z-index:5;padding:10px 17px;border:1px solid #d8b6f8;border-radius:23px;background:#291654eb;text-decoration:none;font-weight:900;box-shadow:0 4px 14px #0b04277a}
+.back:hover,.back:focus-visible{background:#70409c;outline:2px solid #ffe5a0}
+main{max-width:1090px;margin:0 auto;padding:58px 12px 30px;text-align:center}
+.eyebrow{display:inline-block;background:#8751bb;padding:8px 16px;border-radius:14px;font-weight:900;color:#fff3c8}
+h1{font-size:clamp(30px,5.4vw,57px);margin:10px 0 4px;color:#ffe6a2;text-shadow:0 0 24px #e3a0ff7a}header p{margin:3px auto 14px;color:#e9d9fa;font-size:clamp(13px,2vw,17px)}
+.hud{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:7px;margin:8px auto 10px}.hud span{padding:7px 13px;border:1px solid #a47fce;border-radius:14px;background:#2c1b56;font-weight:900;font-size:clamp(12px,1.6vw,16px)}
+.challenge{background:linear-gradient(115deg,#fff0c7,#ffe2ab);color:#44215c;border:3px solid #f6ce77;border-radius:20px;padding:10px 14px;margin:10px auto;max-width:980px;box-shadow:0 4px 18px #160a2d55}
+.challenge strong{display:block;font-size:clamp(17px,2.5vw,25px)}.challenge small{display:block;font-size:clamp(12px,1.6vw,15px);color:#65426b;margin-top:3px}
+.challenge .examples{direction:ltr;display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-top:8px}.challenge .examples span{background:#fff9e8;border:1px solid #d8b3e4;border-radius:12px;padding:4px 10px;font-weight:900;font-size:clamp(13px,1.9vw,17px)}
+.stage-track{display:flex;justify-content:center;gap:5px;flex-wrap:wrap;margin:10px auto}.stage-track span{display:grid;place-items:center;width:clamp(25px,3.5vw,39px);height:clamp(25px,3.5vw,39px);border:1px solid #8c6cb6;background:#38255b;border-radius:11px;font-weight:900;font-size:13px}.stage-track .active{background:#ab67e2;border:2px solid #ffe1a0;box-shadow:0 0 12px #dca0ff}.stage-track .done{background:#28745e;border-color:#a5f6d4}
+.board{position:relative;max-width:1000px;margin:auto;border:5px solid #e9c58b;border-radius:25px;overflow:hidden;box-shadow:0 13px 35px #10052c9a;background:#1e275b}
+.pause-game{position:absolute;top:12px;left:12px;z-index:3;border:2px solid #ffe3a6;border-radius:15px;background:#36215ee8;color:#fff6da;padding:10px 15px;font-size:clamp(13px,1.8vw,17px);font-weight:900;box-shadow:0 3px 12px #180c3588;touch-action:manipulation}
+.pause-game:hover,.pause-game:focus-visible{background:#8050b5;outline:2px solid #fff5bb}
+@media(max-width:600px){.pause-game{top:7px;left:7px;padding:7px 9px;font-size:12px}}
+canvas{display:block;width:100%;height:auto;aspect-ratio:960/540;touch-action:none}
+.overlay{position:absolute;inset:0;z-index:4;background:#150b38d9;display:flex;align-items:center;justify-content:center;padding:12px;backdrop-filter:blur(5px)}.overlay[hidden]{display:none!important}
+.modal{max-width:650px;width:100%;border:3px solid #ffe4a2;border-radius:27px;background:linear-gradient(145deg,#6f3ca2,#361b69);padding:clamp(16px,3vw,28px);box-shadow:0 0 32px #d59aff75}
+.modal .emojis{font-size:clamp(38px,7vw,70px)}.modal h2{font-size:clamp(24px,4vw,36px);color:#ffedaa;margin:5px 0 10px}.modal p{line-height:1.6;font-size:clamp(14px,2vw,18px)}
+button{font-family:inherit;cursor:pointer}.primary{border:2px solid #fff0b2;border-radius:16px;background:linear-gradient(120deg,#ffe6a1,#ffc37b);color:#48245e;font-size:clamp(16px,2.3vw,21px);font-weight:900;padding:13px 22px;box-shadow:0 4px 0 #b97b45}.primary:hover,.primary:focus-visible{filter:brightness(1.1);outline:3px solid #fff}.secondary{border:1px solid #c3a5f1;border-radius:13px;background:#4c2b78;color:#fff;padding:9px 13px;font-weight:900}
+.controls{display:flex;justify-content:center;align-items:center;gap:12px;margin:11px auto;direction:ltr}.controls button{min-width:90px;min-height:59px;border:2px solid #e5cba3;border-radius:17px;background:linear-gradient(#7552b6,#482576);color:white;font-size:26px;font-weight:900;touch-action:none;user-select:none;box-shadow:0 4px 0 #2b164d}.controls button:active,.controls button.pressed{background:#b175e0;transform:translateY(2px);box-shadow:0 2px 0 #2b164d}.controls .fire{min-width:150px;background:linear-gradient(#ffdf9a,#f0a45f);color:#4b2758;font-size:20px}
+.controls .mute{min-width:52px;font-size:20px;background:#3c2c6c}.help{font-size:clamp(12px,1.8vw,15px);color:#e3d5f4;margin:7px auto}.toast{min-height:27px;color:#ffe9a5;font-weight:900;font-size:clamp(13px,2vw,18px);margin:7px auto}.meta{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:15px auto}.meta button{background:#40276b;border:1px solid #aa8ad5;border-radius:12px;color:#fff;padding:9px 13px;font-weight:900}
+.hud span.urgent{color:#ffb1b1;border-color:#ff8e9a;animation:timerPulse .7s ease-in-out infinite alternate}
+@keyframes timerPulse{to{box-shadow:0 0 15px #ff7796a0}}
+.quiz-choices{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin:16px auto}
+.quiz-choices button{min-width:112px;border:2px solid #ffdfab;border-radius:15px;background:#fff2c8;color:#41205e;font:bold clamp(17px,2.5vw,23px) Arial;padding:12px 16px;cursor:pointer;direction:ltr}
+.quiz-choices button:hover,.quiz-choices button:focus-visible{background:#fff;outline:3px solid #d6afff}
+.quiz-choices button:disabled{opacity:.65;cursor:default}
+.quiz-feedback{min-height:27px;color:#ffed9e;font-weight:bold}
+.quiz-prompt{font-size:clamp(16px,2.5vw,22px);color:#fff5d9;font-weight:900}
+.word-found{background:#a9f2c4!important;color:#1c5544!important;border-color:#54ae82!important}
+.word-missing{opacity:.6}
+#shieldHud.shield-on{background:#286e79;border-color:#7ef7f5;box-shadow:0 0 14px #7ce7f77c}
+
+@media(max-width:600px){.overlay{position:fixed;inset:0;z-index:1000;overflow-y:auto;padding:12px;align-items:center}.modal{max-height:calc(100dvh - 24px);overflow-y:auto}.quiz-choices{gap:6px}.quiz-choices button{min-width:90px;padding:10px 11px}main{padding:55px 5px 25px}.back{padding:7px 10px;font-size:11px}.board{border-width:3px;border-radius:14px}.controls{gap:8px}.controls button{min-width:72px;min-height:54px}.controls .fire{min-width:125px}.challenge{margin:7px 4px;padding:7px}.hud span{padding:5px 8px}.stage-track{gap:3px;margin:7px}.stage-track span{border-radius:7px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+.arcade-panel{max-width:1000px;margin:-3px auto 10px;background:linear-gradient(180deg,#b9a7a5,#584268 15%,#392950);border:4px solid #e5bd85;border-top:0;border-radius:0 0 20px 20px;box-shadow:0 12px 28px #10052c88;padding:7px 12px 11px;direction:ltr}
+.arcade-clock{display:flex;align-items:center;gap:12px;color:#fff2bc;font-weight:1000;text-shadow:0 2px 2px #221333}
+.arcade-clock>span{font-size:clamp(13px,2vw,20px);white-space:nowrap}.arcade-clock>strong{font:1000 clamp(19px,3.4vw,33px) Arial;min-width:74px;text-align:right;color:#fff}
+.arcade-meter{height:23px;flex:1;min-width:40px;border:3px solid #2a1b3b;background:#28162e;border-radius:4px;padding:2px;box-shadow:inset 0 1px 5px #0c061a}
+.arcade-meter-fill{height:100%;width:100%;background:linear-gradient(#ff7c7d,#f72e45 35%,#c90e2d);box-shadow:0 0 8px #ff425a;transition:width .12s linear}
+.arcade-meter.urgent .arcade-meter-fill{background:linear-gradient(#ffeb9b,#f18a19);animation:timerPulse .6s infinite alternate}
+.arcade-bottom{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(105px,1fr) minmax(105px,1fr);gap:8px;margin-top:7px}
+.arcade-bottom>div{background:#30203e;border:2px solid #9b8b9a;border-radius:5px;min-height:61px;padding:5px 9px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.arcade-caption{color:#ffe6a2;font-size:clamp(10px,1.7vw,16px);font-weight:1000;letter-spacing:.5px}
+.life-icons{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;font-size:clamp(17px,2.9vw,28px);line-height:1.35;min-height:32px}
+.life-icons .lost{filter:grayscale(1);opacity:.25}
+.arcade-score strong,.arcade-stage strong{font:bold clamp(19px,3vw,31px) Arial;color:#fff;line-height:1.2}
+.phonics-hero{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:10px auto}
+.phonics-picture{font-size:clamp(38px,7vw,66px);filter:drop-shadow(0 4px 7px #170a46)}
+.phonics-listen{background:#3c246e;color:#fff;border:2px solid #ffdc9a;border-radius:13px;padding:11px 15px;font-size:clamp(15px,2.5vw,19px);font-weight:900}
+.phonics-slots{display:flex;direction:ltr;justify-content:center;flex-wrap:wrap;gap:7px;margin:12px auto}
+.phonics-slot{min-width:clamp(49px,10vw,87px);min-height:54px;border:2px dashed #c5a2ff;border-radius:13px;background:#28164b;color:#fff6ca;display:grid;place-items:center;font:bold clamp(19px,3.2vw,27px) Arial;padding:6px 10px}
+.phonics-slot.filled{background:#2e826d;border:2px solid #9ff9c8}
+.phonics-help{color:#e4c9ff;font-size:clamp(13px,2vw,16px);margin:7px auto}
+.phonics-chunks{display:flex;direction:ltr;justify-content:center;gap:9px;flex-wrap:wrap;margin:14px auto}
+.phonics-chunks button{min-width:clamp(60px,12vw,105px);min-height:54px;background:linear-gradient(#ffefc5,#eeb77e);border:2px solid #ffeec7;border-radius:13px;color:#432054;font:bold clamp(19px,3vw,25px) Arial;padding:9px 13px;box-shadow:0 4px 0 #9a5d52}
+.phonics-chunks button:disabled{opacity:.32;filter:grayscale(.7);box-shadow:none}
+.phonics-chunks button:not(:disabled):active{transform:translateY(2px)}
+.quiz-progress{color:#fff1a6;font-weight:900}
+@media(max-width:600px){.arcade-panel{border-width:3px;padding:5px 5px 7px;margin:-2px 0 8px}.arcade-clock{gap:6px}.arcade-meter{height:17px}.arcade-clock>strong{min-width:52px;font-size:20px}.arcade-bottom{gap:3px;grid-template-columns:minmax(0,2fr) minmax(70px,1fr) minmax(67px,1fr)}.arcade-bottom>div{min-height:50px;padding:4px 2px}.arcade-caption{font-size:10px}.life-icons{font-size:17px;min-height:22px}.arcade-score strong,.arcade-stage strong{font-size:19px}.phonics-chunks{gap:5px}.phonics-chunks button{min-width:57px;min-height:47px;padding:7px}.phonics-slot{min-height:45px;min-width:43px;padding:4px}}
+
+/* Keep the arcade meter visible without scrolling past a large game header */
+main{padding-top:49px}.eyebrow{padding:5px 11px;font-size:13px}h1{font-size:clamp(29px,4.1vw,44px);margin:5px 0 2px}header p{margin:1px auto 7px}
+.hud{margin:5px auto 6px}.hud span{padding:5px 10px}.challenge{margin:6px auto;padding:7px 10px}.stage-track{margin:5px auto 7px}
+.stage-track span{width:clamp(25px,3vw,32px);height:clamp(25px,3vw,32px)}
+.board,.arcade-panel{max-width:900px}
+@media(max-width:600px){main{padding-top:53px}.eyebrow{font-size:11px}.challenge{padding:6px 7px}.stage-track{margin:5px auto}.board,.arcade-panel{max-width:100%}}
+
+.phonics-hint{background:linear-gradient(120deg,#ffdc73,#ffb6d9);color:#432054;border:2px solid #fff1b5;border-radius:13px;padding:11px 16px;font-size:clamp(15px,2.5vw,19px);font-weight:900;box-shadow:0 3px 0 #a66a6e}
+.phonics-hint:hover,.phonics-hint:focus-visible{outline:3px solid #fff6b1;filter:brightness(1.07)}
+.phonics-hint[hidden]{display:none!important}
+.phonics-chunks button.hinted{outline:4px solid #89fff1;outline-offset:2px;box-shadow:0 0 20px #8affec,0 4px 0 #9a5d52;animation:hintGlow .7s ease-in-out infinite alternate}
+@keyframes hintGlow{to{filter:brightness(1.25);box-shadow:0 0 28px #d1ff9c,0 4px 0 #9a5d52}}
+.phonics-slot{width:clamp(41px,7vw,61px);min-width:clamp(41px,7vw,61px);min-height:clamp(44px,7vw,61px);padding:5px 3px}
+.phonics-slot:has(.digraph){width:auto}
+.phonics-chunks button{min-width:clamp(45px,7vw,66px);min-height:48px;padding:7px 10px}
+@media(max-width:600px){.phonics-hero{gap:6px}.phonics-hint,.phonics-listen{padding:8px 10px;font-size:14px}.phonics-slots{gap:4px}.phonics-slot{width:39px;min-width:39px;min-height:43px;font-size:18px}.phonics-chunks{gap:5px}.phonics-chunks button{min-width:42px;min-height:45px;font-size:19px;padding:6px 8px}}
+.phonics-slot.sound-group{background:#55306b;border-color:#ffe6a1;box-shadow:inset 0 0 9px #e8b1fa55}.phonics-slot.sound-group.filled{background:#2e826d;border-color:#a4fbd3}.phonics-chunks button{max-width:130px}
+.phonics-hint:disabled{opacity:.4;cursor:not-allowed;filter:grayscale(1);box-shadow:none}.arcade-score{border-color:#f9d37d!important;background:linear-gradient(140deg,#46305c,#674575)!important}.arcade-score strong{color:#fff0a2!important;font-size:clamp(24px,3.8vw,38px)!important}
+.phonics-slot.hinted-letter{background:linear-gradient(135deg,#fff1b7,#f8c7f2);color:#522b65;border-color:#ffdd78;box-shadow:0 0 13px #ffe99d99;font-weight:900}
+</style></head><body>
+<a class="back" href="sing-and-sparkle.html">🗺️ חזרה לעולם</a>
+<main>
+<header><span class="eyebrow">🎵 GREAT EXPECTATION · SIENNA SPIRO</span><h1>🫧 Dream Bubbles ✨</h1><p>בועות החלומות · זזים, מכוונים, מפוצצים, אוספים מטבעות ולומדים אנגלית!</p></header>
+<div class="hud" aria-live="polite"><span id="stageHud">🏰 תחנה 1/10</span><span id="coinHud">🪙 0 מטבעות</span><span id="runeHud">📚 מילים: 0/3</span><span id="shieldHud">🛡️ מגן כבוי</span></div>
+<div class="challenge" aria-live="polite"><strong id="challenge">✨ אספו את מילות הקסם</strong><small id="hint">פוצצו בועות מילים, אספו אותיות וכוכבי רמז, ואז בנו מילים והתאימו פירוש</small><div class="examples" id="answers"></div></div>
+<div class="stage-track" id="stageTrack" aria-label="התקדמות בעשר תחנות"></div>
+<div class="board"><canvas id="game" width="960" height="540" aria-label="משחק פעולה עם בועות קופצות ופיית קסם" role="img"></canvas><button id="pauseGame" class="pause-game" type="button" aria-label="עצירת המשחק" title="עוצרים את המשחק">⏸️ עצור משחק</button>
+<div class="overlay" id="overlay"><div class="modal"><div class="emojis" id="modalEmoji">🧚‍♀️🫧🏰</div><h2 id="modalTitle">ברוכים הבאים לבועות הקסם!</h2><p id="modalText">פוצצו בועה גדולה עם מילת קסם: היא מתפצלת <b>לשתי בועות קטנות יותר</b>, וכל בועה יכולה להתפצל שוב לשתיים. כל בועה עם אות שמשמידים משחררת <b>אות אחת לרצפה</b> — אספו אותה ובנו את המילה. בכל תחנה הבועות מופיעות בסידור אחר — מתחילים בבועה אחת, אחר כך שתיים בינוניות, ובהמשך נחילים של קטנות. גם בועות שאין בהן אות ממשיכות להתפצל בזוגות עד לגודל הקטן ביותר. 🎁 בדרך תמצאו מטבעות, יהלומים, כתרים, קשתות, מגנט קסום וירי מהיר! ⭐ בכל תחנה מחכים לכם <b>2–3 רמזים נוספים ולב אחד</b> שאפשר לאסוף. <br>💜 מתחילים עם <b>7 חיים ורמז אחד לכל המסע</b> ועם שעון לכל תחנה. בדרך אפשר לאסוף גם ⏳ זמן נוסף ו־🛡️ מגן זמני. בועות גדולות מתפצלות לקטנות!</p><button class="primary" id="play">✨ מתחילים בהרפתקה!</button></div></div>
+</div>
+<section class="arcade-panel" aria-label="לוח המשחק: זמן, חיים ורמזים">
+ <div class="arcade-clock"><span>⏳ TIME</span><div class="arcade-meter" id="timeMeter" role="progressbar" aria-label="זמן שנותר" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><div class="arcade-meter-fill" id="timeFill"></div></div><strong id="timeHud" aria-live="off">01:40</strong></div>
+ <div class="arcade-bottom">
+  <div class="arcade-lives"><span class="arcade-caption">💜 LIVES · לכל המסע</span><div id="heartHud" class="life-icons" aria-label="7 חיים">🔥🔥🔥🔥🔥🔥🔥</div></div>
+  <div class="arcade-score"><span class="arcade-caption">💡 HINTS</span><strong id="scoreHud" aria-live="polite">0</strong></div>
+  <div class="arcade-stage"><span class="arcade-caption">🏰 LEVEL</span><strong id="levelBottom">1 / 10</strong></div>
+ </div>
+</section>
+<div class="controls" aria-label="שליטה במשחק"><button id="left" aria-label="זוזו שמאלה">◀</button><button id="fire" class="fire" aria-label="יריית קסם">🪄 קסם!</button><button id="right" aria-label="זוזו ימינה">▶</button><button id="mute" class="mute" aria-label="השתקת צלילים">🔊</button></div>
+<div class="toast" id="toast" role="status" aria-live="polite">✨ פוצצו בועות, אספו מילים וגלו את מילות השיר!</div>
+<p class="help">⌨️ במחשב: חצים או A/D לתנועה, רווח לירי · 📱 בנייד: כפתורי השליטה · אפשר להחזיק לחיצה רצופה</p>
+<div class="meta"><button id="hear">🔊 הקראת מילות השלב</button><button id="restart">🔄 מתחילים מהתחנה הראשונה</button></div>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const W=960,H=540,FLOOR=492,GRAVITY=490;
+const KEY='playwise-expectation-bubbles-v1';
+const tasks=[{"emoji":"✨","name":"Dream 1","words":["CRY"],"meanings":["לבכות"],"pictures":["😢"],"chunks":[["C","R","Y"]],"speech":"cry"},{"emoji":"✨","name":"Dream 2","words":["DRY"],"meanings":["יבש"],"pictures":["☀️"],"chunks":[["D","R","Y"]],"speech":"dry"},{"emoji":"✨","name":"Dream 3","words":["HEAD"],"meanings":["ראש"],"pictures":["🧠"],"chunks":[["H","E","A","D"]],"speech":"head"},{"emoji":"✨","name":"Dream 4","words":["KISS"],"meanings":["נשיקה"],"pictures":["💋"],"chunks":[["K","I","S","S"]],"speech":"kiss"},{"emoji":"✨","name":"Dream 5","words":["NAME"],"meanings":["שם"],"pictures":["🏷️"],"chunks":[["N","A","M","E"]],"speech":"name"},{"emoji":"✨","name":"Dream 6","words":["SING"],"meanings":["לשיר"],"pictures":["🎤"],"chunks":[["S","I","N","G"]],"speech":"sing"},{"emoji":"✨","name":"Dream 7","words":["NEED"],"meanings":["להצטרך"],"pictures":["🤲"],"chunks":[["N","E","E","D"]],"speech":"need"},{"emoji":"✨","name":"Dream 8","words":["ALIVE"],"meanings":["בחיים"],"pictures":["💗"],"chunks":[["A","L","I","V","E"]],"speech":"alive"},{"emoji":"✨","name":"Dream 9","words":["YOUNG","TRUE"],"meanings":["צעיר","אמיתי"],"pictures":["🌱","✅"],"chunks":[["Y","O","U","N","G"],["T","R","U","E"]],"speech":"young. true"},{"emoji":"✨","name":"Dream 10","words":["TEARS","EXPECTATION"],"meanings":["דמעות","ציפייה"],"pictures":["💧","💭"],"chunks":[["T","E","A","R","S"],["E","X","P","E","C","T","A","T","I","O","N"]],"speech":"tears. expectation"}];
+let saved={coins:0,best:0,completed:false,run:null};
+try{
+ const x=JSON.parse(localStorage.getItem(KEY)||'{}');
+ if(x&&typeof x==='object'){
+  saved.coins=Math.max(0,Number(x.coins)||0);
+  saved.best=Math.max(0,Math.min(10,Number(x.best)||0));
+  saved.completed=!!x.completed;
+  if(x.run&&Number.isInteger(x.run.level)&&x.run.level>=0&&x.run.level<10&&x.run.hearts>0)
+   saved.run={level:x.run.level,hearts:Math.min(20,x.run.hearts),points:Math.max(0,x.run.points||0),hints:Math.max(0,Math.min(1+3*x.run.level,Number(x.run.hints)||1)),stageHintsCollected:Math.max(0,Math.min(x.run.level<5?2:3,Number(x.run.stageHintsCollected)||0)),stageLifeCollected:!!x.run.stageLifeCollected};
+ }
+}catch(e){}
+// Every new visit starts at level 1; keep the lifetime coins and records.
+saved.run=null;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}
+const STAGE_SECONDS=100,MAX_HEARTS=20;
+// One target word per stage at first; two advanced words in the final two stages.
+const stageWords=tasks.map(t=>t.words);
+const wordTargets=()=>stageWords[level];
+const letterTargets=()=>wordTargets().flatMap((word,wi)=>[...word].map((letter,li)=>({id:wi+'-'+li,letter,word})));
+const stageTime=()=>STAGE_SECONDS+Math.max(0,letterTargets().length-9)*4;
+// Varied formations grow more complex over ten levels. Size zero never splits.
+const formations=[
+ [[3]],               // 1: one large bubble
+ [[2,2]],             // 2: two medium bubbles
+ [[0,0,0,0,0,0,0,0]], // 3: a swarm of tiny bubbles
+ [[3,1]],             // 4: one large and one small
+ [[2,2,1]],           // 5: two medium and a small
+ [[1,1,1,1,1,1]],     // 6: six small bubbles that split once
+ [[3,2,1]],           // 7: mixed large, medium and small
+ [[2,0,0,0,0,0]],     // 8: medium surrounded by tiny bubbles
+ [[3,2],[3,2]],       // 9: two words, large and medium each
+ [[3,2,1],[3,2,1]]    // 10: two words, mixed formations
+];
+const hintCapForStage=()=>level<5?2:3;
+let level=saved.run?.level??0,coins=saved.coins,points=saved.run?.points??0,earned=0,earnedPoints=0;
+let hearts=saved.run?.hearts??7,hints=saved.run?.hints??1,stageHintsCollected=saved.run?.stageHintsCollected??0,stageLifeCollected=saved.run?.stageLifeCollected??false,stageHits=0,stageRewardPlan=[],seconds=STAGE_SECONDS,shield=0,collected=new Set();
+let rapidFire=0,magnetTime=0;
+let started=false,paused=true,gameOver=false,invuln=0,fireDelay=0,frameTime=0,transition=0,flash=0,quizOpen=false;
+let player={x:480,y:FLOOR-30,w:45,h:59},bubbles=[],beams=[],drops=[],particles=[],stars=[];
+let controls={left:false,right:false,fire:false};
+let audioOn=true,audioCtx=null,rand=Math.random;
+const canvas=$('game'),ctx=canvas.getContext('2d');
+for(let i=0;i<75;i++)stars.push({x:rand()*W,y:rand()*340,r:.6+rand()*2,t:rand()*7});
+function save(){try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}}
+function beep(freq=640,duration=.09,type='sine'){if(!audioOn)return;try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type;o.frequency.setValueAtTime(freq,audioCtx.currentTime);g.gain.setValueAtTime(.07,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+duration)}catch(e){}}
+function speak(){if(!audioOn||!('speechSynthesis'in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(tasks[level].speech);u.lang='en-US';u.rate=.79;speechSynthesis.speak(u)}catch(e){}}
+function toast(t){$('toast').textContent=t}
+function rnd(a,b){return a+rand()*(b-a)}
+function makeBubble(label,size,x,y,vx,extra={}){return{label,size,x,y,vx,vy:rnd(-200,-100),r:[20,29,39,51,65][size],phase:rand()*6,...extra}}
+function letterBubbleForest(word,sizes){
+ const letters=letterTargets().filter(t=>t.word===word);
+ function node(size){
+  const result={label:'✨',word,size,children:[]};
+  if(size>0)result.children=[node(size-1),node(size-1)];
+  return result;
+ }
+ const roots=sizes.map(node),leaves=[];
+ function visit(n){if(!n.children.length)leaves.push(n);else n.children.forEach(visit)}
+ roots.forEach(visit);
+ if(leaves.length<letters.length)throw Error('Formation lacks room for all letters: '+word);
+ // Letters live in the smallest bubbles, including standalone tiny bubbles.
+ const shuffled=[...leaves].sort(()=>rand()-.5);
+ letters.forEach((letter,i)=>{shuffled[i].label=letter.letter;shuffled[i].letterId=letter.id});
+ return roots;
+}
+function splitIntoChildren(b){
+ if(!b.children?.length)return;
+ b.children.forEach((node,i)=>{
+  const direction=i===0?-1:1;
+  const margin=[30,40,50,62,75][node.size];
+  const x=Math.max(margin,Math.min(W-margin,b.x+direction*36));
+  const child=makeBubble(node.label,node.size,x,Math.max(100,b.y-8),direction*Math.max(100,Math.abs(b.vx)+24),{
+   word:node.word,letterId:node.letterId,bonus:node.bonus,children:node.children
+  });
+  child.vy=-215-i*28;
+  bubbles.push(child);
+ });
+}
+function updateWords(){
+ const letters=letterTargets(),got=letters.filter(t=>collected.has(t.id));
+ $('answers').innerHTML=wordTargets().map(w=>'<span dir="ltr">'+w+'</span>').join('')+'<span>🔤 '+got.length+'/'+letters.length+' אותיות</span>';
+}
+function saveRun(){
+ if(!started||gameOver)return;
+ saved.run={level,hearts,points,hints,stageHintsCollected,stageLifeCollected};save();
+}
+function makeStage(){
+ const t=tasks[level];bubbles=[];beams=[];drops=[];particles=[];collected=new Set();earned=0;earnedPoints=0;
+ rapidFire=0;magnetTime=0;
+ stageHits=0;
+ // Exactly one collectible extra life and two or three collectible hints per stage.
+ // Space rewards across the bubbles that must be popped to complete the stage.
+ const totalBubbles=formations[level].flat().reduce((sum,size)=>sum+(2**(size+1)-1),0);
+ const rewardTypes=['heart',...Array(hintCapForStage()).fill('star')].sort(()=>rand()-.5);
+ stageRewardPlan=rewardTypes.map((type,i)=>({hit:Math.round((i+1)*totalBubbles/(rewardTypes.length+1)),type}));
+ seconds=stageTime();shield=4;invuln=0;fireDelay=0;transition=0;flash=0;quizOpen=false;gameOver=false;player.x=W/2;
+ const words=wordTargets();
+ const lineup=words.flatMap((word,i)=>letterBubbleForest(word,formations[level][i]).map(node=>({word,node})));
+ lineup.forEach(({word,node},i)=>{
+  const x=(i+1)*W/(lineup.length+1);
+  const y=112+(i%3)*45;
+  const label=node.letterId?node.label:node.size>=2?word:'✨';
+  bubbles.push(makeBubble(label,node.size,x,y,(i%2?1:-1)*(95+level*6),{
+   word,letterId:node.letterId,children:node.children,root:true
+  }));
+ });
+ $('challenge').textContent=t.emoji+' '+t.name+' · '+lineup.length+' בועות התחלה · '+words.length+' מיל'+(words.length===1?'ה':'ים')+'!';
+ $('hint').textContent='הבועות משתנות מתחנה לתחנה! כל בועה גדולה מתפצלת לשתיים, גם בלי אות. 🎁 בכל תחנה מתחילים עם 🛡️ מגן ל־4 שניות ללא פגיעה! אפשר לאסוף 💜 לב אחד ו־⭐ '+hintCapForStage()+' רמזים נוספים.';
+ $('stageTrack').innerHTML=tasks.map((task,i)=>'<span class="'+(i<level?'done':i===level?'active':'')+'" title="'+task.name+'">'+(i<level?'✓':task.emoji)+'</span>').join('');
+ updateWords();hud();toast('🔤 '+letterTargets().length+' אותיות מחכות לכם! 🎁 המון הפתעות קסומות בדרך.');
+}
+function hud(){
+ $('stageHud').textContent='🏰 '+(level+1)+'/10 · '+tasks[level].name;
+ $('coinHud').textContent='🪙 '+(coins+earned)+' מטבעות';
+ $('scoreHud').textContent=String(hints);
+ $('levelBottom').textContent=(level+1)+' / 10';
+ const lifeEl=$('heartHud');lifeEl.innerHTML=Array.from({length:Math.max(7,hearts)},(_,i)=>'<span class="'+(i<hearts?'':'lost')+'" aria-hidden="true">🔥</span>').join('');
+ lifeEl.setAttribute('aria-label',hearts+' חיים שנותרו מתוך '+Math.max(7,hearts));
+ $('timeHud').textContent=String(Math.floor(Math.max(0,seconds)/60)).padStart(2,'0')+':'+String(Math.floor(Math.max(0,seconds)%60)).padStart(2,'0');
+ const timePct=Math.max(0,Math.min(100,seconds/stageTime()*100));
+ $('timeFill').style.width=timePct+'%';
+ $('timeMeter').setAttribute('aria-valuenow',String(Math.round(timePct)));
+ $('timeMeter').classList.toggle('urgent',seconds<=15);
+ $('runeHud').textContent='🔤 אותיות: '+collected.size+'/'+letterTargets().length;
+ $('shieldHud').textContent=shield>0?'🛡️ מגן '+Math.ceil(shield)+' שניות':'🛡️ מגן כבוי';
+ $('shieldHud').classList.toggle('shield-on',shield>0);
+}
+function showModal(emoji,title,text,button,action){
+ paused=true;$('modalEmoji').textContent=emoji;$('modalTitle').textContent=title;
+ $('modalText').innerHTML=text;$('play').hidden=false;$('play').textContent=button;$('play').onclick=action;$('overlay').hidden=false;
+}
+function resume(){paused=false;$('overlay').hidden=true;frameTime=performance.now();speak()}
+function start(){if(!started){started=true;makeStage()}resume()}
+function reset(){
+ coins=saved.coins;points=0;hearts=7;hints=1;stageHintsCollected=0;stageLifeCollected=false;level=0;saved.run=null;save();started=true;makeStage();resume();
+}
+function burst(x,y,color,count=13){for(let i=0;i<count;i++)particles.push({x,y,vx:rnd(-210,210),vy:rnd(-230,30),life:rnd(.35,.8),color,r:rnd(2,6)})}
+function fire(){if(paused||fireDelay>0||transition>0)return;beams.push({x:player.x,y:FLOOR-56,top:FLOOR-56,life:.95});fireDelay=rapidFire>0?.15:.37;beep(590,.08,'triangle');burst(player.x,FLOOR-57,'#ffe7a2',4)}
+function spawnDrop(x,y,type,label='',life=17,id=''){
+ drops.push({x,y,vx:rnd(-40,40),vy:-135,type,label,life,id});
+}
+function surpriseAt(x,y,chance=.84){
+ if(rand()>chance)return;
+ // Frequent, varied surprises; hints and extra lives are deliberately rare.
+ const roll=rand();
+ const type=roll<.25?'coin':roll<.46?'gem':roll<.58?'crown':
+  roll<.70?'rainbow':roll<.80?'lightning':roll<.89?'magnet':
+  roll<.95?'clock':roll<.975?'shield':'gem';
+ spawnDrop(Math.max(24,Math.min(W-24,x+rnd(-18,18))),y,type,'',type==='star'?10:17);
+}
+function hitBubble(b){
+ const i=bubbles.indexOf(b);if(i<0)return;
+ bubbles.splice(i,1);
+ burst(b.x,b.y,b.root?'#d5b4ff':'#a8edff',b.root?25:12);
+ beep(500+b.size*110,.09,'sine');earnedPoints+=10;
+ if(b.letterId&&!collected.has(b.letterId)&&!drops.some(d=>d.type==='letter'&&d.id===b.letterId))
+  spawnDrop(b.x,b.y,'letter',b.label,9999,b.letterId);
+ // Split every bubble with children, including letterless and starting bubbles.
+ splitIntoChildren(b);
+ if(b.root)toast('💥 '+b.word+'! הבועות מתפצלות עד לגודל הקטן ביותר.');
+ surpriseAt(b.x,b.y,b.root?1:.84);
+ if(!b.root&&rand()<.16)surpriseAt(b.x+32,b.y,.85);
+ stageHits++;
+ const scheduled=stageRewardPlan.find(reward=>reward.hit===stageHits);
+ if(scheduled&&!(scheduled.type==='heart'&&stageLifeCollected)&&!(scheduled.type==='star'&&stageHintsCollected>=hintCapForStage())){
+  // Stage rewards stay on the ground until collected; they never time out.
+  spawnDrop(b.x,b.y,scheduled.type,'',9999);
+ }
+ hud();
+}
+function getDrop(d){
+ if(d.type==='letter'){
+  if(!collected.has(d.id)){
+   collected.add(d.id);earnedPoints+=30;
+   toast('🔤 אספתם '+d.label+'! '+collected.size+'/'+letterTargets().length+' אותיות');
+   beep(880,.16);burst(d.x,d.y,'#ffdf7a',18);updateWords();
+  }
+ }else if(d.type==='heart'){
+  if(!stageLifeCollected){
+   stageLifeCollected=true;
+   if(hearts<MAX_HEARTS){hearts++;toast('💜 אספתם את הלב היחיד בתחנה! עכשיו יש לכם '+hearts+' חיים.')}
+   else{earnedPoints+=100;toast('💜 החיים מלאים! קיבלתם נקודות במקום.')}
+   saveRun();
+  }
+  beep(950,.14);
+ }else if(d.type==='clock'){
+  seconds+=12;toast('⏳ הפתעת זמן! קיבלתם עוד 12 שניות.');beep(790,.12);
+ }else if(d.type==='shield'){
+  shield=6;toast('🛡️ מגן קסום! הגנה לשש שניות.');beep(620,.15);
+ }else if(d.type==='star'){
+  if(stageHintsCollected<hintCapForStage()){
+   hints=Math.min(99,hints+1);stageHintsCollected++;
+   toast('⭐ רמז נדיר! אספתם '+stageHintsCollected+'/'+hintCapForStage()+' רמזים חדשים בתחנה.');
+   beep(1000,.1);saveRun();
+  }else{earnedPoints+=85;toast('💎 מכסת הרמזים לתחנה מלאה! קיבלתם נקודות במקום.');}
+ }else if(d.type==='gem'){
+  earnedPoints+=85;toast('💎 יהלום קסום! 85 נקודות בונוס.');beep(1080,.14);
+ }else if(d.type==='crown'){
+  earned+=30;toast('👑 כתר אוצר! 30 מטבעות נוספים.');beep(990,.15);
+ }else if(d.type==='rainbow'){
+  earned+=5;earnedPoints+=130;burst(d.x,d.y,'#ffb6f6',32);
+  toast('🌈 קשת הפתעות! 130 נקודות ו־5 מטבעות.');beep(1150,.18);
+ }else if(d.type==='lightning'){
+  rapidFire=Math.max(rapidFire,7);toast('⚡ קסם מהיר! ירי מהיר לשבע שניות.');beep(1250,.12);
+ }else if(d.type==='magnet'){
+  magnetTime=Math.max(magnetTime,8);toast('🧲 מגנט קסום! אוסף הפתעות מרחוק לשמונה שניות.');beep(730,.17);
+ }else{
+  earned+=10;earnedPoints+=20;toast('🪙 אספתם 10 מטבעות!');beep(750,.05);
+ }
+ hud();
+}
+function sayWord(word){
+ if(!audioOn||!('speechSynthesis' in window))return;
+ try{speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(word.toLowerCase());utterance.lang='en-US';utterance.rate=.72;speechSynthesis.speak(utterance)}catch(e){}
+}
+function quizStage(){
+ if(quizOpen)return;
+ quizOpen=true;paused=true;controls.left=controls.right=controls.fire=false;
+ $('overlay').hidden=false;$('modalEmoji').textContent='🔤⭐🪄';$('modalTitle').textContent='סדנת מילות הקסם!';
+ $('play').hidden=true;
+ $('modalText').innerHTML='<p>כל האותיות נאספו! <b>בנו את המילה מהאותיות ששחררתם</b>. צירופי צלילים כמו SH ו־CH נשארים יחד. אחר כך התאימו את הפירוש. <b>💡 כל רמז שאספתם חושף אות אחת בלבד (גם בתוך צליל מיוחד)!</b></p><div class="quiz-progress" id="quizProgress"></div><div class="phonics-hero"><span class="phonics-picture" id="phonicsPicture"></span><button class="phonics-listen" type="button" id="listenWord">🔊 שמעו את המילה</button><button class="phonics-hint" type="button" id="hintWord">💡 גלו אות (0)</button></div><p class="quiz-prompt" id="quizPrompt"></p><div class="phonics-slots" id="phonicsSlots"></div><div class="phonics-chunks" id="phonicsChunks"></div><div class="quiz-choices" id="quizChoices"></div><div class="quiz-feedback" id="quizFeedback" role="status" aria-live="polite"></div>';
+ const t=tasks[level],words=[...wordTargets()].sort(()=>rand()-.5);
+ let round=0,phase='build',selected=[],revealedLetters=new Set();
+ function nextHiddenLetter(parts){
+  let offset=0;
+  for(let j=0;j<parts.length;j++){
+   for(let k=0;k<parts[j].length;k++)if(j>=selected.length&&!revealedLetters.has(offset+k))return offset+k;
+   offset+=parts[j].length;
+  }
+  return -1;
+ }
+ function refreshHints(parts){
+  $('hintWord').textContent='💡 גלו אות ('+hints+' רמזים)';
+  $('hintWord').disabled=hints<=0||nextHiddenLetter(parts)<0;
+  let offset=0;
+  for(let j=0;j<parts.length;j++){
+   const slot=$('phonicsSlots').children[j];
+   if(j>=selected.length){
+    const chars=[...parts[j]],some=chars.some((ch,k)=>revealedLetters.has(offset+k));
+    slot.textContent=some?chars.map((ch,k)=>revealedLetters.has(offset+k)?ch:'·').join(''):'?';
+    slot.classList.toggle('hinted-letter',some);
+   }
+   offset+=parts[j].length;
+  }
+ }
+ function render(){
+  const word=words[round],index=t.words.indexOf(word),parts=t.chunks[index];
+  $('quizProgress').textContent='✨ מילה '+(round+1)+' מתוך '+words.length+' · '+(phase==='build'?'שלב 1: בניית המילה':'שלב 2: התאמת פירוש');
+  $('phonicsPicture').textContent=t.pictures[index];
+  $('listenWord').onclick=()=>sayWord(word);
+  $('hintWord').hidden=phase!=='build';
+  $('hintWord').textContent='💡 גלו אות ('+hints+' רמזים)';
+  $('hintWord').disabled=hints===0;
+  $('quizFeedback').textContent=phase==='build'?'בחרו אותיות בסדר הנכון. כל רמז חושף אות אחת בלבד.':'בחרו את הפירוש של המילה שבניתם';
+  $('phonicsSlots').innerHTML='';$('phonicsChunks').innerHTML='';$('quizChoices').innerHTML='';
+  if(phase==='build'){
+   $('quizPrompt').textContent='🧩 איזו מילה מסתתרת בצלילים שאספתם?';
+   for(let j=0;j<parts.length;j++){
+    const slot=document.createElement('span');slot.className='phonics-slot'+(parts[j].length>1?' sound-group':'')+(j<selected.length?' filled':'');
+    slot.textContent=j<selected.length?parts[j]:'?';
+    slot.style.minWidth=(parts[j].length>2?parts[j].length*17+16:parts[j].length===2?51:39)+'px';
+    slot.style.width='auto';slot.setAttribute('aria-label','משבצת '+(j+1)+' מתוך '+parts.length);
+    $('phonicsSlots').append(slot);
+   }
+   const shuffled=parts.map((part,i)=>({part,i})).sort(()=>rand()-.5);
+   for(const chunk of shuffled){
+    const btn=document.createElement('button');btn.type='button';btn.textContent=chunk.part;btn.disabled=selected.includes(chunk.i);
+    btn.onclick=()=>{
+     if(chunk.part!==parts[selected.length]){$('quizFeedback').textContent='💜 נסו אות או צליל אחר. אפשר להאזין שוב!';beep(270,.08);return}
+     selected.push(chunk.i);btn.disabled=true;
+     const slot=$('phonicsSlots').children[selected.length-1];slot.textContent=chunk.part;slot.className='phonics-slot filled'+(chunk.part.length>1?' sound-group':'');
+     refreshHints(parts);
+     beep(560+selected.length*80,.09);
+     if(selected.length===parts.length){earnedPoints+=50;phase='meaning';sayWord(word);render();$('quizFeedback').textContent='🌟 בניתם את '+word+'! עכשיו מצאו את הפירוש.'}
+     else $('quizFeedback').textContent='✨ יפה! המשיכו לאות הבאה.';
+    };
+    $('phonicsChunks').append(btn);
+   }
+   refreshHints(parts);
+   $('hintWord').onclick=()=>{
+    const letterIndex=nextHiddenLetter(parts);
+    if(hints<=0||letterIndex<0)return;
+    hints--;revealedLetters.add(letterIndex);saveRun();hud();beep(900,.18);
+    refreshHints(parts);
+    $('quizFeedback').textContent='💡 נחשפה האות '+word[letterIndex]+'! המשיכו לבנות את המילה בעצמכם.';
+   };
+  }else{
+   $('quizPrompt').textContent='📖 '+word+' = ?';
+   const correctMeaning=t.meanings[index];
+   const otherMeanings=[...new Set([...t.meanings,...tasks.flatMap(stage=>stage.meanings)])].filter(meaning=>meaning!==correctMeaning).sort(()=>rand()-.5).slice(0,2);
+   const meanings=[correctMeaning,...otherMeanings].map(meaning=>({meaning})).sort(()=>rand()-.5);
+   for(const item of meanings){
+    const btn=document.createElement('button');btn.type='button';btn.textContent=item.meaning;btn.dir='rtl';
+    btn.onclick=()=>{
+     if(item.meaning!==correctMeaning){btn.disabled=true;$('quizFeedback').textContent='💜 נסו פירוש אחר!';beep(280,.1);return}
+     earnedPoints+=50;beep(960,.15);round++;phase='build';selected=[];revealedLetters=new Set();
+     if(round===words.length){$('quizFeedback').textContent='🎉 בניתם ופירשתם את כל המילים!';finishStage()}
+     else{render();sayWord(words[round])}
+    };
+    $('quizChoices').append(btn);
+   }
+  }
+ }
+ render();sayWord(words[0]);
+}
+function finishStage(){
+ if(!quizOpen||gameOver)return;
+ const completedLevel=level+1,completedWords=wordTargets().join(' · ');
+ coins+=earned;points+=earnedPoints+150;earned=0;earnedPoints=0;
+ saved.coins=coins;saved.best=Math.max(saved.best,completedLevel);saved.completed=saved.best===10;
+ saved.run=level===9?null:{level:level+1,hearts,points,hints,stageHintsCollected:0,stageLifeCollected:false};
+ save();hud();
+ toast('🎉 תחנה '+completedLevel+' הושלמה! עוד מילים נכנסו לאוצר שלכם.');
+ if(level===9){
+  showModal('👑🫧🏰','אלופי בועות הקסם!',
+   'בניתם את כל מילות הקסם והתאמתם את פירושיהן!<br>⭐ ניקוד סופי: <b>'+points+'</b> נקודות<br>🪙 סך המטבעות בקופה: <b>'+coins+'</b><br>💜 חיים שנותרו: <b>'+hearts+'</b>',
+   '🔄 משחקים שוב!',reset);
+  return;
+ }
+ // Prepare the next stage, but do not run it until the child presses Start.
+ level++;stageHintsCollected=0;stageLifeCollected=false;makeStage();
+ showModal('🎉🧚‍♀️🫧','כל הכבוד! מוכנים לשלב הבא?',
+  '<p>השלמתם את תחנה <b>'+completedLevel+'</b> ובניתם את <b dir="ltr">'+completedWords+'</b>!</p>'+
+  '<p>🏰 התחנה הבאה: <b>'+(level+1)+'/10 · '+tasks[level].name+'</b></p>'+
+  '<p>💜 חיים: <b>'+hearts+'</b> · 💡 רמזים: <b>'+hints+'</b></p>'+
+  '<p>🎁 בתחנה החדשה אפשר לאסוף עוד <b>לב אחד ו־'+hintCapForStage()+' רמזים</b>. בתחילת התחנה יש לכם 🛡️ מגן ל־4 שניות. המשחק יתחיל רק כשתלחצו על הכפתור.</p>',
+  '▶️ עוברים לשלב הבא',resume);
+}
+function loseLife(reason){
+ if(paused||transition)return;
+ hearts--;shield=0;invuln=2.2;flash=.3;beep(200,.24,'sawtooth');hud();
+ if(hearts<=0){
+  gameOver=true;saved.run=null;save();
+  showModal('💔🧚‍♀️','נגמרו שבעת החיים!','המסע הזה הסתיים. כל התחנות שהשלמתם והשיא נשמרו, וגם המטבעות בקופה.<br>אפשר להתחיל מסע חדש עם <b>7 חיים חדשים</b>.','✨ מתחילים מסע חדש',reset);
+ }else if(reason==='time'){
+  showModal('⏳💜','נגמר הזמן בתחנה!','איבדתם חיים אחד. נשארו <b>'+hearts+'</b> חיים לכל המסע.<br>ננסה שוב את התחנה עם שעון חדש.','✨ מנסים שוב את התחנה',()=>{makeStage();resume()});
+ }else toast('💜 בועה פגעה בפיה! נשארו '+hearts+' חיים לכל המסע.');
+}
+function takeHit(){if(invuln>0||shield>0||paused||transition)return;loseLife('bubble')}
+function update(dt){
+ if(paused)return;
+ seconds=Math.max(0,seconds-dt);
+ if(seconds<=0){loseLife('time');return}
+ shield=Math.max(0,shield-dt);invuln=Math.max(0,invuln-dt);fireDelay=Math.max(0,fireDelay-dt);flash=Math.max(0,flash-dt);rapidFire=Math.max(0,rapidFire-dt);magnetTime=Math.max(0,magnetTime-dt);
+ const speed=345;
+ if(controls.left)player.x-=speed*dt;
+ if(controls.right)player.x+=speed*dt;
+ player.x=Math.max(26,Math.min(W-26,player.x));
+ if(controls.fire)fire();
+ for(let i=beams.length-1;i>=0;i--){const a=beams[i];a.top-=1040*dt;a.life-=dt;if(a.top<35||a.life<=0)beams.splice(i,1)}
+ for(const b of [...bubbles]){
+  b.x+=b.vx*dt;b.y+=b.vy*dt;b.vy+=GRAVITY*dt;b.phase+=dt;
+  if(b.x-b.r<7){b.x=b.r+7;b.vx=Math.abs(b.vx)}
+  if(b.x+b.r>W-7){b.x=W-b.r-7;b.vx=-Math.abs(b.vx)}
+  if(b.y+b.r>FLOOR){b.y=FLOOR-b.r;b.vy=-Math.sqrt(2*GRAVITY*(110+b.size*46))}
+  if(b.y-b.r<45){b.y=b.r+45;b.vy=Math.abs(b.vy)}
+  if(invuln<=0&&shield<=0&&Math.abs(b.x-player.x)<b.r+17&&Math.abs(b.y-(FLOOR-30))<b.r+27){takeHit();if(paused)return}
+  for(const beam of [...beams]){if(Math.abs(b.x-beam.x)<b.r+7&&b.y+b.r>beam.top&&b.y-b.r<FLOOR-51){
+    beams.splice(beams.indexOf(beam),1);hitBubble(b);break;
+  }}
+ }
+ for(let i=drops.length-1;i>=0;i--){const d=drops[i];d.x+=d.vx*dt;d.y+=d.vy*dt;d.vy+=460*dt;d.life-=dt;
+  if(d.y>FLOOR-15){d.y=FLOOR-15;d.vy=0;d.vx*=.9}
+  if((Math.abs(d.x-player.x)<37&&Math.abs(d.y-(FLOOR-30))<48)||(magnetTime>0&&Math.hypot(d.x-player.x,d.y-(FLOOR-30))<165)){drops.splice(i,1);getDrop(d);continue}
+  if(d.life<=0&&d.type!=='letter')drops.splice(i,1);
+ }
+ for(let i=particles.length-1;i>=0;i--){const p=particles[i];p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=200*dt;p.life-=dt;if(p.life<=0)particles.splice(i,1)}
+ if(bubbles.length===0&&collected.size===letterTargets().length)quizStage();
+ // Letter pickups stay on the ground until collected, even if the player misses them.
+ if(bubbles.length===0)for(const t of letterTargets())
+  if(!collected.has(t.id)&&!drops.some(d=>d.type==='letter'&&d.id===t.id))spawnDrop(W/2,250,'letter',t.letter,9999,t.id);
+ hud();
+}
+function circle(x,y,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()}
+function rounded(x,y,w,h,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}
+function draw(time){
+ const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#141346');sky.addColorStop(.58,'#54358c');sky.addColorStop(1,'#ae65ac');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+ ctx.globalAlpha=.8;for(const s of stars){circle(s.x,s.y,s.r*(.7+.3*Math.sin(time*1.8+s.t)),s.r>1.4?'#fff1bb':'#d2caff')}ctx.globalAlpha=1;
+ const moon=ctx.createRadialGradient(780,90,4,780,90,105);moon.addColorStop(0,'#ffefbaaa');moon.addColorStop(.35,'#ffeab055');moon.addColorStop(1,'#ffeab000');circle(780,90,105,moon);circle(780,90,32,'#ffe9c3');
+ ctx.fillStyle='#30275d';ctx.beginPath();ctx.moveTo(0,390);ctx.quadraticCurveTo(120,245,265,384);ctx.quadraticCurveTo(405,270,530,386);ctx.quadraticCurveTo(730,250,960,383);ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.fill();
+ ctx.fillStyle='#302354';ctx.fillRect(700,280,135,152);ctx.fillRect(678,300,37,140);ctx.fillRect(824,300,38,140);ctx.fillStyle='#462d70';ctx.beginPath();ctx.moveTo(680,301);ctx.lineTo(696,269);ctx.lineTo(714,301);ctx.moveTo(825,300);ctx.lineTo(843,265);ctx.lineTo(860,300);ctx.moveTo(720,280);ctx.lineTo(767,218);ctx.lineTo(815,280);ctx.fill();rounded(753,358,29,74,14,'#c4a5ff');rounded(737,295,18,25,8,'#ffe2a0');rounded(790,295,18,25,8,'#ffe2a0');
+ ctx.fillStyle='#334a51';ctx.beginPath();ctx.moveTo(0,428);ctx.quadraticCurveTo(160,350,360,434);ctx.quadraticCurveTo(650,360,960,432);ctx.lineTo(960,540);ctx.lineTo(0,540);ctx.fill();
+ for(let i=0;i<9;i++){const x=i*119+22;ctx.fillStyle='#e4c7a6';ctx.fillRect(x,451,8,35);circle(x+4,449,18,i%2?'#a678df':'#e3a0d6');circle(x-4,445,3,'#fff1d8');circle(x+9,450,3,'#fff1d8')}
+ rounded(0,FLOOR,W,H-FLOOR,0,'#43335b');rounded(0,FLOOR,W,7,0,'#a8dc9c');
+ ctx.fillStyle='#ffd99d';ctx.font='bold 17px Arial';ctx.textAlign='center';ctx.fillText('✨ '+tasks[level].name+' ✨',W/2,30);
+ for(const beam of beams){ctx.save();ctx.shadowColor='#fff2ad';ctx.shadowBlur=22;ctx.strokeStyle='#ffeeb0';ctx.lineWidth=8;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(beam.x,FLOOR-55);ctx.lineTo(beam.x,beam.top);ctx.stroke();ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.stroke();circle(beam.x,beam.top,8,'#fff1ad');ctx.restore()}
+ for(const b of bubbles){
+  ctx.save();ctx.shadowColor=['#9feeff','#ffcae8','#d4a2ff','#e6baff','#ffe3a0'][b.size];ctx.shadowBlur=20;
+  const g=ctx.createRadialGradient(b.x-b.r*.35,b.y-b.r*.42,2,b.x,b.y,b.r);g.addColorStop(0,'#ffffffed');g.addColorStop(.2,['#aff7f4','#fbc5e8','#d4adff','#edb9ff','#fff0c4'][b.size]);g.addColorStop(.72,['#50d6d9','#ca70c5','#8d5bda','#9a60df','#c789d7'][b.size]);g.addColorStop(1,['#287c9e','#8b438d','#4e2d98','#54268b','#7134a1'][b.size]);circle(b.x,b.y,b.r,g);
+  ctx.shadowBlur=0;ctx.strokeStyle='#ffffffa9';ctx.lineWidth=2;ctx.beginPath();ctx.arc(b.x,b.y,b.r-2,0,Math.PI*2);ctx.stroke();circle(b.x-b.r*.32,b.y-b.r*.44,b.r*.13,'#ffffffb8');
+  ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#271743';ctx.font='900 '+(b.root?Math.max(15,Math.min(25,b.r*1.8/Math.max(3,b.label.length*.62))):b.bonus?25:Math.min(30,19+b.size*2))+'px Arial';
+  ctx.fillText(b.label,b.x,b.y+3,b.r*1.82);ctx.restore();
+ }
+ for(const d of drops){
+  ctx.save();ctx.shadowColor=d.type==='shield'?'#8efcff':'#ffe788';ctx.shadowBlur=20;
+  const isLetter=d.type==='letter',size=isLetter?21:18;
+  circle(d.x,d.y,size,isLetter?'#fff2bc':d.type==='shield'?'#9beefa':'#f8d477');
+  ctx.fillStyle='#432052';ctx.font='bold '+(isLetter?'22':'20')+'px Arial';ctx.textAlign='center';ctx.textBaseline='middle';
+  const icon={heart:'💜',clock:'⏳',shield:'🛡️',star:'⭐',coin:'🪙',gem:'💎',crown:'👑',rainbow:'🌈',lightning:'⚡',magnet:'🧲'}[d.type];
+  ctx.fillText(isLetter?d.label:icon||'✨',d.x,d.y+1);
+  if(d.type==='star'&&d.life<100){ctx.fillStyle='#fff';ctx.font='bold 15px Arial';ctx.fillText(''+Math.ceil(d.life),d.x+19,d.y-16)}
+  ctx.restore();
+ }
+ for(const p of particles){ctx.globalAlpha=Math.min(1,p.life*2);circle(p.x,p.y,p.r,p.color)}ctx.globalAlpha=1;
+ if(!(invuln>0&&Math.floor(time*10)%2===0)){
+  ctx.save();ctx.shadowColor='#f4a8ff';ctx.shadowBlur=23;circle(player.x,FLOOR-31,29,'#ba80ef99');ctx.shadowBlur=0;ctx.font='55px "Segoe UI Emoji",Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('🧚‍♀️',player.x,FLOOR-33);ctx.font='28px "Segoe UI Emoji",Arial';ctx.fillText('🪄',player.x+28,FLOOR-60);ctx.restore();
+ }
+ if(magnetTime>0){ctx.save();ctx.strokeStyle='#f7aaff99';ctx.lineWidth=3;ctx.setLineDash([9,9]);ctx.beginPath();ctx.arc(player.x,FLOOR-31,80+5*Math.sin(time*6),0,Math.PI*2);ctx.stroke();ctx.restore()}
+ if(rapidFire>0){ctx.save();ctx.shadowColor='#ffdb68';ctx.shadowBlur=20;circle(player.x+28,FLOOR-77,10,'#ffe47a');ctx.restore()}
+ if(shield>0){
+  ctx.save();ctx.strokeStyle='#94f8ff';ctx.lineWidth=5;ctx.shadowColor='#72e9ff';ctx.shadowBlur=26;
+  ctx.beginPath();ctx.ellipse(player.x,FLOOR-35,47,62,0,0,Math.PI*2);ctx.stroke();
+  ctx.globalAlpha=.17;ctx.fillStyle='#7be9ff';ctx.fill();ctx.restore();
+ }
+ if(flash>0){ctx.fillStyle='#ffb4c24d';ctx.fillRect(0,0,W,H)}
+ }
+function loop(t){const dt=Math.min(.035,(t-frameTime)/1000||0);frameTime=t;update(dt);draw(t/1000);requestAnimationFrame(loop)}
+function key(e,down){const k=e.key.toLowerCase();if(['arrowleft','arrowright',' ','a','d'].includes(k))e.preventDefault();if(k==='arrowleft'||k==='a')controls.left=down;if(k==='arrowright'||k==='d')controls.right=down;if(k===' '){controls.fire=down;if(down&&!e.repeat)fire()}}
+window.addEventListener('keydown',e=>key(e,true));window.addEventListener('keyup',e=>key(e,false));
+window.addEventListener('blur',()=>{controls.left=controls.right=controls.fire=false});
+for(const [id,k] of [['left','left'],['right','right'],['fire','fire']]){
+ const el=$(id);const release=e=>{controls[k]=false;el.classList.remove('pressed');if(e&&el.hasPointerCapture?.(e.pointerId))el.releasePointerCapture(e.pointerId)};
+ el.addEventListener('pointerdown',e=>{e.preventDefault();el.setPointerCapture(e.pointerId);controls[k]=true;el.classList.add('pressed');if(k==='fire')fire()});
+ el.addEventListener('pointerup',release);el.addEventListener('pointercancel',release);el.addEventListener('lostpointercapture',()=>{controls[k]=false;el.classList.remove('pressed')});
+}
+canvas.addEventListener('pointerdown',e=>{if(paused)return;const rect=canvas.getBoundingClientRect();const x=(e.clientX-rect.left)/rect.width*W;player.x=Math.max(26,Math.min(W-26,x));fire()});
+$('mute').onclick=()=>{audioOn=!audioOn;$('mute').textContent=audioOn?'🔊':'🔇';if(!audioOn&&'speechSynthesis'in window)speechSynthesis.cancel()};
+$('hear').onclick=speak;
+$('restart').onclick=()=>showModal('🔄🫧','מתחילים מסע חדש?','מתחילים שוב מתחנה 1 עם 7 חיים חדשים. המטבעות שכבר נשמרו יישארו בקופה שלכם.','✨ כן, מתחילים!',reset);
+$('play').onclick=start;
+$('pauseGame').onclick=()=>{
+ if(!started||paused||gameOver)return;
+ controls.left=controls.right=controls.fire=false;
+ showModal('⏸️🫧','המשחק נעצר!',
+  'הזמן, הבועות וההפתעות מחכים לכם בדיוק כאן. קחו את הזמן — שום דבר לא יזוז עד שתבחרו להמשיך.',
+  '▶️ ממשיכים לשחק',resume);
+};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&started&&!paused){paused=true;showModal('⏸️🫧','הקסם מחכה לכם','המשחק הושהה כדי שתוכלו לחזור בלי לאבד לבבות.','▶️ ממשיכים לשחק',()=>{paused=false;$('overlay').hidden=true;frameTime=performance.now()})}});
+if(saved.run){$('modalText').innerHTML='ברוכים השבים! שמרנו לכם את תחנה <b>'+(saved.run.level+1)+'</b>, <b>'+saved.run.hearts+'</b> חיים ו־<b>'+saved.run.hints+'</b> רמזים. פוצצו בועות מילים ואספו אותיות. בכל תחנה יש לב אחד ועוד 2–3 רמזים שאינם נעלמים עד שאוספים אותם.';$('play').textContent='✨ ממשיכים מתחנה '+(saved.run.level+1)}
+else if(saved.completed){$('modalText').innerHTML='כל הכבוד! כבר השלמתם את כל עשר התחנות. אספתם <b>'+saved.coins+'</b> מטבעות! אפשר לצאת למסע חדש עם 7 חיים.';$('play').textContent='🫧 יוצאים למסע נוסף'}
+else if(saved.best>0){$('modalText').innerHTML='השיא שלכם הוא תחנה <b>'+saved.best+'</b>! כל מסע חדש מתחיל בתחנה 1 עם 7 חיים לכל התחנות. פוצצו בועות מילים, אספו אותיות וכוכבי רמזים.';}
+makeStage();started=false;paused=true;requestAnimationFrame(loop);
+</script></body></html>
